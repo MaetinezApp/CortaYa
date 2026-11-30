@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#17231d" />
+  <meta name="description" content="CortaYa conecta a personas que necesitan cortar el pasto con cortadores de su zona." />
+  <title>CortaYa — El pasto no espera</title>
+  <style>
+    :root{--ink:#17231d;--muted:#718078;--paper:#f5f7f3;--card:#fff;--line:#e4eae4;--green:#2f8b57;--green2:#dff3e5;--lime:#c9f36b;--orange:#f5a64a;--red:#cf5a50;--shadow:0 14px 38px rgba(23,35,29,.08);--radius:22px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topbar-inner{max-width:1180px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.8px;font-size:22px}.brand-mark{width:39px;height:39px;border-radius:13px;background:var(--ink);display:grid;place-items:center;color:var(--lime);font-size:21px;box-shadow:0 6px 14px #17231d25}.brand span em{font-style:normal;color:var(--green)}.demo-tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#52735f;background:#edf6ef;border:1px solid #d8eadc;border-radius:100px;padding:6px 9px;margin-left:2px}.nav{display:flex;align-items:center;gap:6px;background:#f1f4f0;padding:5px;border-radius:14px}.nav button{border:0;background:transparent;color:#637169;border-radius:10px;padding:10px 15px;font-size:13px;font-weight:750;transition:.2s}.nav button.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px #17231d12}.nav button:hover{color:var(--ink)}
+    main{max-width:1180px;margin:0 auto;padding:30px 22px 60px}.hero{position:relative;overflow:hidden;border-radius:30px;background:var(--ink);color:#fff;padding:42px 44px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;min-height:285px;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,#c9f36b35,transparent 68%);right:-90px;top:-120px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:850}.eyebrow:before{content:"";width:19px;height:2px;background:var(--lime)}h1{font-size:clamp(32px,5vw,53px);line-height:1.03;letter-spacing:-2.4px;margin:15px 0 13px;max-width:590px}.hero p{color:#c5d1c9;font-size:15px;line-height:1.65;max-width:520px;margin:0}.hero-actions{display:flex;align-items:center;gap:12px;margin-top:25px;flex-wrap:wrap}.hero-art{position:relative;z-index:1;display:flex;align-items:center;justify-content:center}.lawn-art{width:min(100%,300px);aspect-ratio:1/1;border-radius:50%;background:linear-gradient(145deg,#304b39,#20372b);border:1px solid #ffffff1b;display:grid;place-items:center;position:relative;box-shadow:inset 0 0 40px #0002}.lawn-art:before,.lawn-art:after{content:"";position:absolute;border:1px solid #c9f36b36;border-radius:50%;inset:18px}.lawn-art:after{inset:39px}.mower{font-size:112px;filter:drop-shadow(0 14px 12px #0005);transform:rotate(-9deg);z-index:2}.spark{position:absolute;color:var(--lime);font-size:22px}.spark.one{right:15%;top:20%}.spark.two{left:15%;bottom:23%;font-size:14px}
+    .btn{border:0;border-radius:13px;padding:12px 17px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .15s}.btn:active{transform:translateY(1px)}.btn-primary{background:var(--lime);color:#1e2b22;box-shadow:0 7px 18px #c9f36b20}.btn-primary:hover{box-shadow:0 9px 22px #c9f36b35}.btn-dark{background:var(--ink);color:#fff}.btn-light{background:#f0f4f0;color:var(--ink)}.btn-outline{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn-danger{background:#fff0ee;color:#b94e45}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:31px 0 16px}.section-head h2{font-size:22px;letter-spacing:-.8px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 19px;box-shadow:0 5px 16px #17231d05}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700}.stat-icon{width:34px;height:34px;border-radius:11px;background:#edf6ef;display:grid;place-items:center;font-size:17px}.stat strong{display:block;font-size:27px;letter-spacing:-1px;margin-top:10px}.stat small{display:block;color:var(--muted);margin-top:2px;font-size:11px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 5px 18px #17231d05}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:800;color:#4d5b52}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe7df;background:#fbfcfa;border-radius:12px;padding:12px 13px;outline:none;color:var(--ink);font-size:13px;transition:.2s}.field textarea{min-height:92px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#80bd91;box-shadow:0 0 0 3px #2f8b5714}.hint{font-size:11px;color:var(--muted);line-height:1.5}.form-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}.empty{border:1px dashed #d4dfd5;border-radius:17px;padding:28px;text-align:center;color:var(--muted);background:#fbfcfa}.empty .empty-icon{font-size:28px}.empty strong{display:block;color:var(--ink);margin:8px 0 4px}.empty p{font-size:12px;margin:0}
+    .request-list{display:grid;gap:13px}.request-card{border:1px solid var(--line);border-radius:18px;padding:17px;background:#fff;display:flex;flex-direction:column;gap:12px}.request-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.request-title{font-weight:850;font-size:16px;letter-spacing:-.35px}.request-meta{display:flex;gap:11px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:6px}.request-meta span{display:inline-flex;align-items:center;gap:4px}.status{font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.06em;padding:6px 9px;border-radius:100px;white-space:nowrap;background:#edf6ef;color:#39734a}.status.wait{background:#fff4e4;color:#9a6829}.status.done{background:#edf0f7;color:#596b9a}.status.expired{background:#f2f3f2;color:#737d76}.status.refund{background:#e9f5ff;color:#39729b}.request-description{font-size:12px;color:#526158;line-height:1.55;margin:0}.request-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:11px;border-top:1px solid #edf0ed}.countdown{font-size:11px;font-weight:800;color:#9b6c2e;background:#fff7e9;padding:7px 9px;border-radius:9px}.countdown.urgent{color:#b94e45;background:#fff0ee}.locked{border-radius:12px;padding:10px 12px;background:#f5f7f4;color:#69766d;font-size:11px}.contact-box{background:#eff8f0;border:1px solid #dceede;border-radius:13px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:9px}.contact-box span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#698071;font-weight:800;margin-bottom:3px}.contact-box strong{font-size:12px;overflow-wrap:anywhere}.wallet{background:var(--ink);color:#fff;border-radius:20px;padding:20px;position:relative;overflow:hidden}.wallet:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:#c9f36b18;right:-45px;top:-55px}.wallet-label{font-size:11px;color:#b9c9be;font-weight:750}.wallet-amount{font-size:34px;font-weight:900;letter-spacing:-1.4px;margin:8px 0 3px}.wallet-note{font-size:11px;color:#b9c9be}.wallet .credit-pill{display:inline-block;margin-top:14px;background:#c9f36b;color:#253328;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:900;position:relative;z-index:1}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{padding:16px;border:1px solid var(--line);background:#fff;border-radius:16px}.step-num{width:28px;height:28px;border-radius:9px;background:var(--green2);color:var(--green);display:grid;place-items:center;font-weight:900;font-size:12px}.step strong{display:block;font-size:13px;margin:10px 0 5px}.step p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+    .notice{padding:13px 15px;background:#fff8e9;border:1px solid #f3e5c8;color:#85632e;border-radius:13px;font-size:11px;line-height:1.55}.notice strong{color:#6d4f20}.admin-badge{display:inline-flex;gap:6px;align-items:center;padding:6px 9px;background:#f0f1f9;border-radius:9px;color:#63648d;font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.06em}.claim-card{border:1px solid #f0dfce;background:#fffaf5;border-radius:15px;padding:15px}.claim-card h3{margin:0 0 5px;font-size:14px}.claim-card p{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 12px}.footer{margin-top:35px;text-align:center;color:#8a968e;font-size:11px;line-height:1.6}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:12px 17px;border-radius:12px;font-size:12px;font-weight:750;box-shadow:var(--shadow);z-index:50;transition:.25s;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-backdrop{position:fixed;inset:0;z-index:40;background:#101b15a8;display:grid;place-items:center;padding:18px}.modal{background:#fff;border-radius:20px;padding:22px;width:min(100%,430px);box-shadow:0 20px 60px #0003}.modal h3{margin:0 0 6px;font-size:19px}.modal p{font-size:12px;color:var(--muted);line-height:1.5}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}.hidden{display:none!important}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding:32px 27px;min-height:auto}.hero-art{display:none}.grid{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}.topbar-inner{flex-wrap:wrap}.nav{order:3;width:100%;justify-content:space-between}.nav button{flex:1;padding:10px 6px}.demo-tag{display:none}}
+    @media(max-width:520px){main{padding:19px 14px 45px}.topbar-inner{padding:11px 14px}.brand{font-size:20px}.hero{border-radius:22px;padding:29px 22px}.hero h1{font-size:38px}.hero p{font-size:13px}.section-head{margin:25px 0 13px;align-items:flex-start;flex-direction:column}.section-head h2{font-size:20px}.grid{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.stat small{font-size:10px}.panel{padding:16px;border-radius:18px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.steps{grid-template-columns:1fr}.contact-box{grid-template-columns:1fr 1fr}.request-card{padding:14px}.request-top{flex-direction:column}.request-actions{align-items:stretch}.request-actions .btn{flex:1}.countdown{align-self:flex-start}.form-footer{align-items:stretch}.form-footer .btn{width:100%}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><div class="brand-mark">✂</div><span>Corta<em>Ya</em></span><span class="demo-tag">Prototipo</span></div>
+      <nav class="nav" aria-label="Secciones">
+        <button class="active" data-view="cliente">Cliente</button>
+        <button data-view="cortador">Cortador</button>
+        <button data-view="admin">Administración</button>
+      </nav>
+    </div>
+  </header>
+  <main id="app"></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+<script>
+(() => {
+  const KEY = 'cortaya_demo_v1';
+  const PRICE = 2000;
+  const LIMIT = 10 * 60 * 1000;
+  const app = document.getElementById('app');
+  const modalRoot = document.getElementById('modal-root');
+  let currentView = 'cliente';
+  let toastTimer;
+
+  const sampleData = () => ({
+    balance: 10000,
+    requests: [
+      {id:'demo-1', clientOwner:'sample', clientName:'María (demo)', phone:'11 5555-0101', zone:'Villa Urquiza, CABA', address:'Dirección de ejemplo 123', details:'Necesito cortar el pasto del frente y emparejar los bordes. Hay acceso por el portón.', createdAt:Date.now()-65000, status:'available', acceptedBy:null, acceptedAt:null, claim:null, refundStatus:null},
+      {id:'demo-2', clientOwner:'sample', clientName:'Carlos (demo)', phone:'11 5555-0102', zone:'San Martín, Buenos Aires', address:'Dirección de ejemplo 456', details:'Patio mediano. El pasto está un poco alto; cuento con lugar para estacionar.', createdAt:Date.now()-190000, status:'available', acceptedBy:null, acceptedAt:null, claim:null, refundStatus:null},
+      {id:'demo-3', clientOwner:'sample', clientName:'Lucía (demo)', phone:'11 5555-0103', zone:'Caseros, Buenos Aires', address:'Dirección de ejemplo 789', details:'Corte de un jardín pequeño y limpieza de los restos de pasto.', createdAt:Date.now()-430000, status:'available', acceptedBy:null, acceptedAt:null, claim:null, refundStatus:null}
+    ],
+    hidden: []
+  });
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return sampleData();
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.requests)) return sampleData();
+      return {balance:Number(parsed.balance)||0, requests:parsed.requests, hidden:Array.isArray(parsed.hidden)?parsed.hidden:[]};
+    } catch { return sampleData(); }
+  }
+  let state = load();
+  function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function money(n){return '$'+Number(n||0).toLocaleString('es-AR');}
+  function remaining(r){return Math.max(0, LIMIT - (Date.now()-r.createdAt));}
+  function timeText(ms){const sec=Math.ceil(ms/1000);return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;}
+  function expireRequests(){let changed=false;state.requests.forEach(r=>{if(r.status==='available' && remaining(r)<=0){r.status='expired';changed=true;}});if(changed)save();return changed;}
+  function notify(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800);}
+  function setView(view){currentView=view;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));render();window.scrollTo({top:0,behavior:'smooth'});}
+  function statusBadge(r){if(r.refundStatus==='approved')return '<span class="status refund">Crédito devuelto</span>';if(r.status==='available')return '<span class="status">Disponible</span>';if(r.status==='accepted')return '<span class="status wait">Aceptada</span>';if(r.status==='completed')return '<span class="status done">Finalizada</span>';return '<span class="status expired">Vencida</span>';}
+  function requestCard(r, mode){
+    const meta=`<div class="request-meta"><span>⌖ ${esc(r.zone)}</span><span>◷ ${new Date(r.createdAt).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}</span></div>`;
+    const details=`<p class="request-description">${esc(r.details)}</p>`;
+    if(mode==='cortador' && r.status==='available'){
+      const left=remaining(r);return `<article class="request-card"><div class="request-top"><div><div class="request-title">Servicio de corte de pasto</div>${meta}</div>${statusBadge(r)}</div>${details}<div class="request-actions"><span class="countdown ${left<120000?'urgent':''}" data-countdown="${r.id}">⏳ Aceptar en ${timeText(left)}</span><button class="btn btn-primary" data-action="accept" data-id="${r.id}" ${left<=0?'disabled':''}>Aceptar por ${money(PRICE)} →</button></div><div class="locked">🔒 Teléfono y dirección se revelan únicamente al aceptar la solicitud.</div></article>`;
+    }
+    if(mode==='cortador' && (r.status==='accepted'||r.status==='completed')){
+      const claimText=r.refundStatus==='pending'?'Reclamo enviado: esperando revisión.':r.refundStatus==='approved'?'El crédito de $2.000 fue devuelto.':r.refundStatus==='rejected'?'El reclamo no fue aprobado.':'';
+      return `<article class="request-card"><div class="request-top"><div><div class="request-title">Servicio aceptado</div>${meta}</div>${statusBadge(r)}</div>${details}<div class="contact-box"><div><span>Contacto</span><strong>${esc(r.clientName)}</strong></div><div><span>Teléfono</span><strong>${esc(r.phone)}</strong></div><div class="full"><span>Dirección</span><strong>${esc(r.address)}</strong></div></div>${claimText?`<div class="notice">${esc(claimText)}</div>`:''}<div class="request-actions">${r.status==='accepted'&&r.refundStatus!=='pending'&&r.refundStatus!=='approved'?`<button class="btn btn-light" data-action="complete" data-id="${r.id}">✓ Marcar trabajo finalizado</button>`:''}${r.status==='accepted'&&!r.refundStatus?`<button class="btn btn-outline" data-action="report" data-id="${r.id}">Reportar problema</button>`:''}</div></article>`;
+    }
+    if(mode==='cliente'){
+      let detail='';
+      if(r.status==='accepted'||r.status==='completed')detail=`<div class="notice">Un cortador aceptó tu solicitud. Ya puede coordinar con vos.</div>`;
+      return `<article class="request-card"><div class="request-top"><div><div class="request-title">Solicitud de corte de pasto</div>${meta}</div>${statusBadge(r)}</div>${details}${detail}</article>`;
+    }
+    return `<article class="request-card"><div class="request-top"><div><div class="request-title">Solicitud de ${esc(r.clientName)}</div>${meta}</div>${statusBadge(r)}</div>${details}<div class="request-meta"><span>☎ ${esc(r.phone)}</span><span>⌂ ${esc(r.address)}</span></div>${r.claim?`<div class="notice">Reclamo: ${esc(r.claim.reason)} — ${esc(r.claim.note||'Sin detalle adicional')}</div>`:''}</article>`;
+  }
+
+  function clienteView(){
+    const mine=state.requests.filter(r=>r.clientOwner==='client_demo').sort((a,b)=>b.createdAt-a.createdAt);
+    return `<section class="hero"><div><span class="eyebrow">Tu jardín, en buenas manos</span><h1>El pasto no espera.<br><span style="color:var(--lime)">Cortalo fácil.</span></h1><p>Publicá lo que necesitás y conectá con cortadores de tu zona. Sin vueltas, desde tu celular.</p><div class="hero-actions"><button class="btn btn-primary" data-action="focus-form">＋ Pedir un corte</button><span style="font-size:11px;color:#aebdb3">Simple · Local · Rápido</span></div></div><div class="hero-art"><div class="lawn-art"><span class="spark one">✦</span><span class="spark two">✦</span><div class="mower">🌱</div></div></div></section>
+      <div class="section-head"><div><h2>Pedí tu servicio</h2><p>Contanos dónde y qué necesitás cortar.</p></div><span class="status">Gratis para publicar</span></div>
+      <section class="panel" id="request-form-panel"><form id="client-form"><div class="form-grid">
+        <div class="field"><label for="client-name">Tu nombre</label><input id="client-name" name="clientName" placeholder="Ej. Sofía" required maxlength="60"></div>
+        <div class="field"><label for="client-phone">Teléfono de contacto</label><input id="client-phone" name="phone" placeholder="Ej. 11 1234-5678" required maxlength="30" inputmode="tel"></div>
+        <div class="field"><label for="client-zone">Zona / localidad</label><input id="client-zone" name="zone" placeholder="Ej. Morón, Buenos Aires" required maxlength="90"></div>
+        <div class="field"><label for="client-address">Dirección</label><input id="client-address" name="address" placeholder="Calle y altura" required maxlength="120"></div>
+        <div class="field full"><label for="client-details">¿Qué trabajo necesitás?</label><textarea id="client-details" name="details" placeholder="Contanos cómo es el espacio, si el pasto está alto y cualquier detalle útil..." required maxlength="500"></textarea><span class="hint">La dirección y el teléfono se comparten con el cortador que acepte tu solicitud.</span></div>
+      </div><div class="form-footer"><span class="hint">⏱ La solicitud queda disponible durante 10 minutos para que un cortador la acepte.</span><button class="btn btn-dark" type="submit">Publicar solicitud <span>→</span></button></div></form></section>
+      <div class="section-head"><div><h2>Tus solicitudes</h2><p>Seguí el estado de los trabajos que publicaste.</p></div></div>
+      <div class="request-list">${mine.length?mine.map(r=>requestCard(r,'cliente')).join(''):`<div class="empty"><div class="empty-icon">🌿</div><strong>Todavía no publicaste solicitudes</strong><p>Cuando publiques tu primer pedido, lo vas a ver acá.</p></div>`}</div>
+      <div class="section-head"><div><h2>¿Cómo funciona?</h2><p>En tres pasos, sin complicaciones.</p></div></div><div class="steps"><div class="step"><div class="step-num">1</div><strong>Publicá tu pedido</strong><p>Contanos qué necesitás y en qué zona estás.</p></div><div class="step"><div class="step-num">2</div><strong>Un cortador lo acepta</strong><p>Tu solicitud queda visible durante 10 minutos.</p></div><div class="step"><div class="step-num">3</div><strong>Coordinan el trabajo</strong><p>El cortador recibe tus datos para ponerse en contacto.</p></div></div>`;
+  }
+
+  function cortadorView(){
+    const available=state.requests.filter(r=>r.status==='available'&&!state.hidden.includes(r.id)).sort((a,b)=>b.createdAt-a.createdAt);
+    const mine=state.requests.filter(r=>r.acceptedBy==='cortador_demo').sort((a,b)=>b.acceptedAt-a.acceptedAt);
+    const activeCount=mine.filter(r=>r.status==='accepted').length;
+    return `<section class="hero"><div><span class="eyebrow">Más trabajos, cerca tuyo</span><h1>Tu próximo trabajo<br><span style="color:var(--lime)">está acá.</span></h1><p>Encontrá solicitudes de corte de pasto en tu zona. Revisá los detalles y aceptá solo los trabajos que puedas realizar.</p><div class="hero-actions"><button class="btn btn-primary" data-action="scroll-jobs">Ver solicitudes disponibles ↓</button></div></div><div class="hero-art"><div class="lawn-art"><span class="spark one">✦</span><span class="spark two">✦</span><div class="mower">🛠️</div></div></div></section>
+      <div class="section-head"><div><h2>Tu cuenta de cortador</h2><p>Saldo y actividad de tu cuenta.</p></div><span class="admin-badge">● Modo demostración</span></div>
+      <div class="two-col"><div class="wallet"><div class="wallet-label">Saldo de créditos disponible</div><div class="wallet-amount">${money(state.balance)}</div><div class="wallet-note">Se descuenta al aceptar y revelar los datos de contacto.</div><span class="credit-pill">1 solicitud = ${money(PRICE)}</span></div><div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><div class="stat"><div class="stat-top">Trabajos aceptados <span class="stat-icon">📋</span></div><strong>${mine.length}</strong><small>En esta demostración</small></div><div class="stat"><div class="stat-top">En curso <span class="stat-icon">✂️</span></div><strong>${activeCount}</strong><small>Para coordinar o terminar</small></div></div></div>
+      <div class="notice" style="margin-top:14px"><strong>Regla de créditos:</strong> se cobran ${money(PRICE)} únicamente cuando aceptás y se revelan los datos. No se cobra por solicitudes rechazadas o vencidas. Si el teléfono es incorrecto o la solicitud es falsa, podés reportarla para pedir la devolución del crédito.</div>
+      <div class="section-head" id="available-jobs"><div><h2>Solicitudes disponibles</h2><p>${available.length} ${available.length===1?'pedido disponible':'pedidos disponibles'} para aceptar.</p></div><button class="btn btn-light" data-action="refresh">↻ Actualizar</button></div>
+      <div class="request-list">${available.length?available.map(r=>requestCard(r,'cortador')).join(''):`<div class="empty"><div class="empty-icon">🌱</div><strong>No hay solicitudes disponibles por ahora</strong><p>Cuando alguien publique un pedido, va a aparecer acá.</p></div>`}</div>
+      <div class="section-head"><div><h2>Mis trabajos</h2><p>Solicitudes que aceptaste y datos para contactar al cliente.</p></div></div>
+      <div class="request-list">${mine.length?mine.map(r=>requestCard(r,'cortador')).join(''):`<div class="empty"><div class="empty-icon">🧰</div><strong>Todavía no aceptaste trabajos</strong><p>Cuando aceptes una solicitud, la vas a ver acá.</p></div>`}</div>`;
+  }
+
+  function adminView(){
+    const claims=state.requests.filter(r=>r.claim&&r.refundStatus==='pending');
+    const all=state.requests.slice().sort((a,b)=>b.createdAt-a.createdAt);
+    const accepted=state.requests.filter(r=>r.status==='accepted'||r.status==='completed').length;
+    return `<section class="hero"><div><span class="eyebrow">Panel de control</span><h1>Administrá<br><span style="color:var(--lime)">CortaYa.</span></h1><p>Vista de demostración para revisar solicitudes, actividad y reclamos de devolución de créditos.</p><div class="hero-actions"><span class="admin-badge">⚙ Administración demo</span></div></div><div class="hero-art"><div class="lawn-art"><span class="spark one">✦</span><span class="spark two">✦</span><div class="mower">📊</div></div></div></section>
+      <div class="section-head"><div><h2>Resumen general</h2><p>Datos guardados en este navegador.</p></div><button class="btn btn-light" data-action="reset">↻ Reiniciar demo</button></div>
+      <div class="grid"><div class="stat"><div class="stat-top">Solicitudes totales <span class="stat-icon">📨</span></div><strong>${state.requests.length}</strong><small>Publicadas en el prototipo</small></div><div class="stat"><div class="stat-top">Aceptadas <span class="stat-icon">✅</span></div><strong>${accepted}</strong><small>Trabajos tomados</small></div><div class="stat"><div class="stat-top">Reclamos pendientes <span class="stat-icon">⚑</span></div><strong>${claims.length}</strong><small>Necesitan revisión</small></div></div>
+      <div class="section-head"><div><h2>Reclamos de devolución</h2><p>Revisá los casos de teléfono incorrecto o solicitud falsa.</p></div></div>
+      <div class="request-list">${claims.length?claims.map(r=>`<article class="claim-card"><h3>Solicitud — ${esc(r.clientName)}</h3><p><strong>Motivo:</strong> ${esc(r.claim.reason)}<br><strong>Detalle:</strong> ${esc(r.claim.note||'No se agregó detalle.')}<br><strong>Cortador:</strong> ${esc(r.acceptedBy||'Cortador demo')} · <strong>Crédito:</strong> ${money(PRICE)}</p><div class="request-actions"><span class="status wait">Revisión pendiente</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-danger" data-action="reject-refund" data-id="${r.id}">Rechazar</button><button class="btn btn-primary" data-action="approve-refund" data-id="${r.id}">Aprobar devolución</button></div></div></article>`).join(''):`<div class="empty"><div class="empty-icon">✓</div><strong>No hay reclamos pendientes</strong><p>Los reclamos que envíen los cortadores van a aparecer acá.</p></div>`}</div>
+      <div class="section-head"><div><h2>Todas las solicitudes</h2><p>Historial completo de la demostración.</p></div></div>
+      <div class="request-list">${all.length?all.map(r=>requestCard(r,'admin')).join(''):`<div class="empty">No hay solicitudes todavía.</div>`}</div>
+      <div class="notice" style="margin-top:18px"><strong>Importante:</strong> este panel está abierto para probar el flujo. En la app real debe tener acceso exclusivo para administradores, registro de auditoría y validación de cada devolución.</div>`;
+  }
+
+  function render(){expireRequests();app.innerHTML=currentView==='cliente'?clienteView():currentView==='cortador'?cortadorView():adminView();document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===currentView));}
+
+  document.addEventListener('click', e=>{
+    const nav=e.target.closest('[data-view]');if(nav){setView(nav.dataset.view);return;}
+    const btn=e.target.closest('[data-action]');if(!btn)return;
+    const action=btn.dataset.action,id=btn.dataset.id;
+    if(action==='focus-form'){document.getElementById('request-form-panel')?.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('client-name')?.focus();}
+    if(action==='scroll-jobs')document.getElementById('available-jobs')?.scrollIntoView({behavior:'smooth'});
+    if(action==='refresh'){expireRequests();render();notify('Solicitudes actualizadas.');}
+    if(action==='accept'){
+      expireRequests();const r=state.requests.find(x=>x.id===id);
+      if(!r||r.status!=='available'||remaining(r)<=0){render();notify('Esta solicitud ya venció o fue tomada.');return;}
+      if(state.balance<PRICE){notify('No tenés créditos suficientes para aceptar.');return;}
+      state.balance-=PRICE;r.status='accepted';r.acceptedBy='cortador_demo';r.acceptedAt=Date.now();save();render();notify(`Solicitud aceptada. Se descontaron ${money(PRICE)}.`);
+    }
+    if(action==='complete'){
+      const r=state.requests.find(x=>x.id===id);if(!r||r.status!=='accepted')return;r.status='completed';r.completedAt=Date.now();save();render();notify('Trabajo marcado como finalizado.');
+    }
+    if(action==='report')openReport(id);
+    if(action==='approve-refund'){
+      const r=state.requests.find(x=>x.id===id);if(!r||r.refundStatus!=='pending')return;r.refundStatus='approved';r.refundedAt=Date.now();state.balance+=PRICE;save();render();notify(`Devolución aprobada: ${money(PRICE)} acreditados.`);
+    }
+    if(action==='reject-refund'){
+      const r=state.requests.find(x=>x.id===id);if(!r||r.refundStatus!=='pending')return;r.refundStatus='rejected';save();render();notify('El reclamo fue rechazado.');
+    }
+    if(action==='reset')openReset();
+  });
+
+  document.addEventListener('submit', e=>{
+    if(e.target.id==='client-form'){
+      e.preventDefault();const fd=new FormData(e.target);const data=Object.fromEntries(fd.entries());
+      const r={id:'req-'+Date.now(),clientOwner:'client_demo',clientName:data.clientName.trim(),phone:data.phone.trim(),zone:data.zone.trim(),address:data.address.trim(),details:data.details.trim(),createdAt:Date.now(),status:'available',acceptedBy:null,acceptedAt:null,claim:null,refundStatus:null};
+      if(!r.clientName||!r.phone||!r.zone||!r.address||!r.details){notify('Completá todos los campos.');return;}
+      state.requests.unshift(r);save();render();notify('¡Solicitud publicada! Tenés 10 minutos de ventana de aceptación.');
+    }
+    if(e.target.id==='report-form'){
+      e.preventDefault();const id=e.target.dataset.id;const r=state.requests.find(x=>x.id===id);if(!r)return;
+      const fd=new FormData(e.target);r.claim={reason:fd.get('reason'),note:String(fd.get('note')||'').trim(),createdAt:Date.now()};r.refundStatus='pending';save();modalRoot.innerHTML='';render();notify('Reclamo enviado para revisión.');
+    }
+  });
+
+  function openReport(id){
+    modalRoot.innerHTML=`<div class="modal-backdrop" data-close-modal><section class="modal" role="dialog" aria-modal="true" aria-labelledby="report-title"><h3 id="report-title">Reportar un problema</h3><p>Podés solicitar la devolución del crédito de ${money(PRICE)} si el teléfono es incorrecto o la solicitud es falsa. El administrador revisará el caso.</p><form id="report-form" data-id="${esc(id)}"><div class="field"><label for="reason">Motivo del reclamo</label><select id="reason" name="reason" required><option value="">Elegí un motivo</option><option>Teléfono incorrecto o inexistente</option><option>Solicitud falsa</option></select></div><div class="field" style="margin-top:12px"><label for="note">¿Qué pasó? (opcional)</label><textarea id="note" name="note" placeholder="Agregá información para ayudar a revisar el caso..."></textarea></div><div class="modal-actions"><button class="btn btn-light" type="button" data-action="close-modal">Cancelar</button><button class="btn btn-primary" type="submit">Enviar reclamo</button></div></form></section></div>`;
+  }
+  function openReset(){modalRoot.innerHTML=`<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true"><h3>¿Reiniciar la demostración?</h3><p>Se borrarán las solicitudes creadas, los trabajos aceptados y los cambios de saldo. Se restaurarán los ejemplos iniciales y un saldo de prueba de $10.000.</p><div class="modal-actions"><button class="btn btn-light" data-action="close-modal">Cancelar</button><button class="btn btn-danger" data-action="confirm-reset">Reiniciar</button></div></section></div>`;}
+  document.addEventListener('click',e=>{if(e.target.closest('[data-action="close-modal"]'))modalRoot.innerHTML='';if(e.target.closest('[data-action="confirm-reset"]')){state=sampleData();save();modalRoot.innerHTML='';render();notify('Demostración reiniciada.');}if(e.target.classList.contains('modal-backdrop')&&e.target.hasAttribute('data-close-modal'))modalRoot.innerHTML='';});
+
+  // Actualiza las cuentas regresivas sin redibujar el formulario cada segundo.
+  setInterval(()=>{
+    const changed=expireRequests();
+    if(changed){if(currentView==='cortador')render();return;}
+    document.querySelectorAll('[data-countdown]').forEach(el=>{const r=state.requests.find(x=>x.id===el.dataset.countdown);if(!r||r.status!=='available')return;const left=remaining(r);el.textContent=`⏳ Aceptar en ${timeText(left)}`;el.classList.toggle('urgent',left<120000);});
+  },1000);
+  save();render();
+})();
+</script>
+</body>
+</html>
